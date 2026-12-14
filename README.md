@@ -2,6 +2,12 @@
 
 **Data & AI Hackathon — College of AI, University of Baghdad** · Binary classification (`Dust_Storm`: 0 = normal, 1 = dust storm)
 
+## 🌐 Live website (Bonus front-end): **DustSense Iraq**
+
+👉 **https://ahmedjuda25031-web.github.io/REPO_NAME/**
+
+An interactive web app where you set the governorate, month, temperature, humidity, wind, pressure, NDVI and PM10. It then shows the **dust-storm probability live**, with safety advice, the model insights and the EDA charts. It runs the **exact Random Forest trained in the notebook**: the last notebook cell exports the fitted imputer, scaler, one-hot categories and all 400 trees to `assets/model.js`, and `assets/engine.js` runs them in the browser. We checked it against scikit-learn on all 100 test rows: max probability difference 1e-9, 0 class mismatches. No server is needed.
+
 ## 🏆 Results
 
 | Model (same leak-free pipeline, 5-fold Stratified CV) | Accuracy | F1-Score |
@@ -18,8 +24,7 @@ The 80/20 stratified hold-out validation split for Random Forest scored Accuracy
 |---|---|
 | `dust_storm_prediction.ipynb` | Full notebook (executed, with outputs): cleaning → EDA → encoding/scaling → modelling → submission |
 | `submission_track1.csv` | Final predictions for `iraq_dust_test.csv`: `Record_ID`, `Dust_Storm` (100 rows) |
-| `dust_storm_app.ipynb` | **Bonus** interactive front-end for **Google Colab**: sliders → live dust-storm probability |
-| `app.py` | Same front-end as a Streamlit web app |
+| `index.html` + `assets/` | **Bonus** website (GitHub Pages): live predictor running the exported model (`model.js`, `engine.js`, `app.js`, `style.css`) |
 | `figures/` | Histograms, correlation heatmap, confusion matrix, feature importance |
 | `iraq_dust_train.csv`, `iraq_dust_test.csv` | Original data · `iraq_dust_train_clean.csv` = cleaned training data |
 
@@ -58,13 +63,10 @@ The 80/20 stratified hold-out validation split for Random Forest scored Accuracy
 ## ▶️ How to run
 
 ```bash
-pip install pandas numpy scikit-learn matplotlib seaborn joblib streamlit
-jupyter notebook dust_storm_prediction.ipynb   # or open in Google Colab
-streamlit run app.py                           # bonus front-end (Streamlit)
+pip install pandas numpy scikit-learn matplotlib seaborn joblib
+jupyter notebook dust_storm_prediction.ipynb   # or open in Google Colab; re-exports assets/model.js
+python -m http.server 8000                     # then open http://localhost:8000 to use the website locally
 ```
-
-### ▶️ Bonus app in Google Colab
-Open `dust_storm_app.ipynb` in Colab (File → Open notebook → GitHub tab → paste this repo's URL) and choose **Runtime → Run all**. When asked, upload `iraq_dust_train.csv`, then move the sliders.
 
 ## 🌍 Impact (SDG 3, 11, 13, 15)
 
