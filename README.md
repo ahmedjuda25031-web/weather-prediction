@@ -18,7 +18,8 @@ The 80/20 stratified hold-out validation split for Random Forest scored Accuracy
 |---|---|
 | `dust_storm_prediction.ipynb` | Full notebook (executed, with outputs): cleaning → EDA → encoding/scaling → modelling → submission |
 | `submission_track1.csv` | Final predictions for `iraq_dust_test.csv`: `Record_ID`, `Dust_Storm` (100 rows) |
-| `app.py` | **Bonus** interactive Streamlit front-end for trying the model live |
+| `dust_storm_app.ipynb` | **Bonus** interactive front-end for **Google Colab**: sliders → live dust-storm probability |
+| `app.py` | Same front-end as a Streamlit web app |
 | `figures/` | Histograms, correlation heatmap, confusion matrix, feature importance |
 | `iraq_dust_train.csv`, `iraq_dust_test.csv` | Original data · `iraq_dust_train_clean.csv` = cleaned training data |
 
@@ -59,8 +60,11 @@ The 80/20 stratified hold-out validation split for Random Forest scored Accuracy
 ```bash
 pip install pandas numpy scikit-learn matplotlib seaborn joblib streamlit
 jupyter notebook dust_storm_prediction.ipynb   # or open in Google Colab
-streamlit run app.py                           # bonus interactive front-end
+streamlit run app.py                           # bonus front-end (Streamlit)
 ```
+
+### ▶️ Bonus app in Google Colab
+Open `dust_storm_app.ipynb` in Colab (File → Open notebook → GitHub tab → paste this repo's URL) and choose **Runtime → Run all**. When asked, upload `iraq_dust_train.csv`, then move the sliders.
 
 ## 🌍 Impact (SDG 3, 11, 13, 15)
 
