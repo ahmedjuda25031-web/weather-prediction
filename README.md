@@ -25,6 +25,7 @@ The 80/20 stratified hold-out validation split for Random Forest scored Accuracy
 | `dust_storm_prediction.ipynb` | Full notebook (executed, with outputs): cleaning → EDA → encoding/scaling → modelling → submission |
 | `submission_track1.csv` | Final predictions for `iraq_dust_test.csv`: `Record_ID`, `Dust_Storm` (100 rows) |
 | `index.html` + `assets/` | **Bonus** website (GitHub Pages): live predictor running the exported model (`model.js`, `engine.js`, `app.js`, `style.css`) |
+| `TESTING.md` | Website test report: 5 real records, website vs Python model vs true labels (5/5 pass) |
 | `figures/` | Histograms, correlation heatmap, confusion matrix, feature importance |
 | `iraq_dust_train.csv`, `iraq_dust_test.csv` | Original data · `iraq_dust_train_clean.csv` = cleaned training data |
 
