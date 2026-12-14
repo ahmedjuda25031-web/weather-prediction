@@ -4,7 +4,7 @@
 
 ## 🌐 Live website (Bonus front-end): **DustSense Iraq**
 
-👉 **https://ahmedjuda25031-web.github.io/REPO_NAME/**
+👉 **https://ahmedjuda25031-web.github.io/weather-prediction/**
 
 An interactive web app where you set the governorate, month, temperature, humidity, wind, pressure, NDVI and PM10. It then shows the **dust-storm probability live**, with safety advice, the model insights and the EDA charts. It runs the **exact Random Forest trained in the notebook**: the last notebook cell exports the fitted imputer, scaler, one-hot categories and all 400 trees to `assets/model.js`, and `assets/engine.js` runs them in the browser. We checked it against scikit-learn on all 100 test rows: max probability difference 1e-9, 0 class mismatches. No server is needed.
 
