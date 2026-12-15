@@ -1,12 +1,12 @@
 const M = window.DUST_MODEL;
 const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 const SLIDERS = [
-  {id:'Temperature_C', label:'Temperature', unit:'°C', min:-10, max:60, step:0.1, v:40},
-  {id:'Humidity_Pct', label:'Humidity', unit:'%', min:0, max:100, step:0.1, v:25},
-  {id:'Wind_Speed_kmh', label:'Wind speed', unit:'km/h', min:0, max:80, step:0.1, v:25},
-  {id:'Pressure_hPa', label:'Pressure', unit:'hPa', min:980, max:1030, step:0.1, v:1006},
-  {id:'NDVI_Index', label:'Vegetation (NDVI)', unit:'', min:0, max:1, step:0.001, v:0.2, hint:'0 = bare land · 1 = dense vegetation'},
-  {id:'PM10_ug_m3', label:'PM10 particles', unit:'µg/m³', min:0, max:1200, step:0.1, v:400, hint:'airborne dust concentration'},
+  {id:'Temperature_C', label:'Temperature', unit:'°C', min:-10, max:60, step:0.1, v:38},
+  {id:'Humidity_Pct', label:'Humidity', unit:'%', min:0, max:100, step:0.1, v:30},
+  {id:'Wind_Speed_kmh', label:'Wind speed', unit:'km/h', min:0, max:80, step:0.1, v:18},
+  {id:'Pressure_hPa', label:'Pressure', unit:'hPa', min:980, max:1030, step:0.1, v:1008},
+  {id:'NDVI_Index', label:'Vegetation (NDVI)', unit:'', min:0, max:1, step:0.001, v:0.3, hint:'0 = bare land · 1 = dense vegetation'},
+  {id:'PM10_ug_m3', label:'PM10 particles', unit:'µg/m³', min:0, max:1200, step:0.1, v:200, hint:'airborne dust concentration'},
 ];
 const PRESETS = [
   {name:'🏜️ Anbar summer storm', gov:'Anbar', Month:7, Temperature_C:47, Humidity_Pct:12, Wind_Speed_kmh:38, Pressure_hPa:1003, NDVI_Index:0.05, PM10_ug_m3:950},
