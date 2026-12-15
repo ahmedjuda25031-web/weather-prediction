@@ -7,42 +7,46 @@
 <meta name="description" content="Predict dust storms in Iraqi governorates with a Random Forest model (98.8% accuracy, 5-fold CV). Data & AI Hackathon — Track 1.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=Tajawal:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&family=Reem+Kufi:wght@500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌪️</text></svg>">
 </head>
 <body>
-<canvas id="dust"></canvas>
+<canvas id="scene" aria-hidden="true"></canvas>
+<div class="veil" aria-hidden="true"></div>
 
 <nav class="nav">
-  <a class="brand" href="#top">🌪️ DustSense<span>Iraq</span></a>
+  <a class="brand" href="#top">DustSense <span>Iraq</span></a>
   <div class="links">
-    <a href="#predict">Predict</a><a href="#insights">Insights</a><a href="#eda">EDA</a><a href="#method">Method</a>
+    <a href="#predict">Predict</a><a href="#insights">Insights</a><a href="#eda">Data</a><a href="#method">Method</a>
   </div>
 </nav>
 
 <header class="hero" id="top">
-  <p class="eyebrow">Data &amp; AI Hackathon · Track 1 · College of AI, University of Baghdad</p>
-  <h1>Predicting <span class="grad">dust storms</span><br>before they hit Iraq.</h1>
-  <p class="ar">التنبؤ بموجات الغبار وتدهور الغطاء النباتي في العراق</p>
-  <p class="lead">A Random Forest trained on climate and vegetation data from 5 governorates. It runs <b>entirely in your browser</b>: the exact model from our notebook, with no server.</p>
-  <div class="stats">
-    <div class="stat"><b id="s-acc">98.8%</b><span>Accuracy · 5-fold CV</span></div>
-    <div class="stat"><b id="s-f1">0.991</b><span>F1-score · 5-fold CV</span></div>
-    <div class="stat"><b>400</b><span>decision trees</span></div>
-    <div class="stat"><b id="s-n">500</b><span>clean training records</span></div>
+  <p class="ar-big" lang="ar" dir="rtl">اعرف متى يأتي الغبار</p>
+  <h1>Know when the dust<br>is coming.</h1>
+  <p class="lead">A Random Forest trained on temperature, wind, humidity, pressure, vegetation and PM10 from five Iraqi governorates. It runs in your browser, and the storm behind this page follows its prediction.</p>
+  <div class="hero-actions">
+    <a class="cta" href="#predict">Check a forecast</a>
+    <span class="live" id="live-chip"><i></i><span id="live-text">Live model</span></span>
   </div>
-  <a class="cta" href="#predict">Try the predictor ↓</a>
+  <dl class="stats">
+    <div><dt>Accuracy</dt><dd data-count="98.8" data-suffix="%">98.8%</dd></div>
+    <div><dt>F1-score</dt><dd data-count="0.991" data-dec="3">0.991</dd></div>
+    <div><dt>Decision trees</dt><dd data-count="400">400</dd></div>
+    <div><dt>Clean records</dt><dd data-count="500" id="s-n">500</dd></div>
+  </dl>
+  <p class="credit">Data &amp; AI Hackathon, Track 1, College of AI, University of Baghdad. Scores from 5-fold cross-validation.</p>
 </header>
 
 <main>
 <section id="predict">
-  <div class="sec-head"><h2>Live predictor</h2><p>Set the conditions and the model updates instantly.</p></div>
-  <div class="presets" id="presets"></div>
+  <div class="sec-head"><h2>Live predictor</h2><p>Set the conditions. The forecast and the sky update instantly.</p></div>
+  <div class="presets" id="presets" aria-label="Example scenarios"></div>
   <div class="predict-grid">
-    <form class="card inputs" id="form" onsubmit="return false">
+    <form class="panel inputs" id="form" onsubmit="return false">
       <label class="full">Governorate</label>
-      <div class="chips full" id="gov"></div>
+      <div class="chips full" id="gov" role="group" aria-label="Governorate"></div>
       <div class="field full">
         <div class="row"><label for="Month">Month</label><output id="Month-out"></output></div>
         <input type="range" id="Month" min="1" max="12" step="1" value="6">
@@ -50,18 +54,19 @@
       <div id="sliders" class="sliders"></div>
     </form>
 
-    <div class="card result" id="result">
-      <div class="gauge">
-        <svg viewBox="0 0 200 120">
-          <defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#34d399"/><stop offset=".5" stop-color="#fbbf24"/><stop offset="1" stop-color="#ef4444"/></linearGradient></defs>
-          <path d="M20 100 A80 80 0 0 1 180 100" class="track"/>
-          <path d="M20 100 A80 80 0 0 1 180 100" class="bar" id="gbar" stroke="url(#g)"/>
+    <div class="panel result" id="result" aria-live="polite">
+      <div class="orb-wrap">
+        <div class="orb" id="orb"><div class="orb-core"></div></div>
+        <svg class="ring" viewBox="0 0 200 200" aria-hidden="true">
+          <defs><linearGradient id="g" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#7cc6b8"/><stop offset=".55" stop-color="#d08a3c"/><stop offset="1" stop-color="#b4482f"/></linearGradient></defs>
+          <circle cx="100" cy="100" r="86" class="track"/>
+          <circle cx="100" cy="100" r="86" class="bar" id="gbar" stroke="url(#g)"/>
         </svg>
-        <div class="gval"><b id="prob">–</b><span>dust-storm probability</span></div>
+        <div class="gval"><b id="prob">–</b><span>chance of a dust storm</span></div>
       </div>
       <div class="verdict" id="verdict"></div>
       <ul class="advice" id="advice"></ul>
-      <p class="note">Model: Random Forest (400 trees) · median imputation → StandardScaler → One-Hot → RF. Same pipeline as <code>dust_storm_prediction.ipynb</code>.</p>
+      <p class="note">Same pipeline as <code>dust_storm_prediction.ipynb</code>: median imputation, StandardScaler, one-hot governorate, Random Forest with 400 trees.</p>
     </div>
   </div>
 </section>
@@ -69,44 +74,45 @@
 <section id="insights">
   <div class="sec-head"><h2>What the model learned</h2><p>From the trained Random Forest and the cleaned dataset.</p></div>
   <div class="three">
-    <div class="card"><h3>Feature importance</h3><div id="imp" class="bars"></div></div>
-    <div class="card"><h3>Storm rate by governorate</h3><div id="govrate" class="bars"></div></div>
-    <div class="card"><h3>Model comparison <small>(5-fold CV)</small></h3><table id="cmp"></table>
-      <p class="muted">Random Forest wins on both Accuracy and F1, so it is our final model.</p></div>
+    <div class="panel"><h3>What drives a storm</h3><div id="imp" class="bars"></div></div>
+    <div class="panel"><h3>Storm rate by governorate</h3><div id="govrate" class="bars"></div></div>
+    <div class="panel"><h3>Model comparison</h3><table id="cmp"></table>
+      <p class="muted">Same 5 folds for every model. Random Forest scores highest on both, so it is the final model.</p></div>
   </div>
 </section>
 
 <section id="eda">
-  <div class="sec-head"><h2>Exploratory data analysis</h2><p>Histograms of every column, correlation heatmap and validation results.</p></div>
+  <div class="sec-head"><h2>Exploring the data</h2><p>Histograms of every column, the correlation heatmap and the validation result.</p></div>
   <div class="gallery">
-    <figure class="card wide"><img src="figures/histograms.png" alt="Histograms of all columns" loading="lazy"><figcaption>Histograms of all columns, coloured by Dust_Storm</figcaption></figure>
-    <figure class="card"><img src="figures/heatmap.png" alt="Correlation heatmap" loading="lazy"><figcaption>Correlation heatmap: PM10 (r = 0.83) and wind lead</figcaption></figure>
-    <figure class="card"><img src="figures/confusion_matrix.png" alt="Confusion matrix" loading="lazy"><figcaption>Hold-out validation (80/20) confusion matrix</figcaption></figure>
+    <figure class="panel wide"><img src="figures/histograms.png" alt="Histograms of all columns" loading="lazy"><figcaption>Every column after cleaning, split by storm and no storm</figcaption></figure>
+    <figure class="panel"><img src="figures/heatmap.png" alt="Correlation heatmap" loading="lazy"><figcaption>PM10 (r = 0.83) and wind speed have the strongest link to storms</figcaption></figure>
+    <figure class="panel"><img src="figures/confusion_matrix.png" alt="Confusion matrix" loading="lazy"><figcaption>Hold-out validation (80/20): all 100 rows classified correctly</figcaption></figure>
   </div>
 </section>
 
 <section id="method">
-  <div class="sec-head"><h2>How we built it</h2><p>A leak-free pipeline from raw CSV to submission.</p></div>
+  <div class="sec-head"><h2>How we built it</h2><p>From raw CSV to this page, without data leakage.</p></div>
   <ol class="steps">
-    <li><b>Clean</b><span>24 governorate spellings (EN/AR) → 5 · 12 duplicates removed · impossible values (210 °C, 250 % humidity, 620 km/h) → NaN</span></li>
-    <li><b>EDA</b><span>Histograms for every column + correlation heatmap</span></li>
-    <li><b>Encode &amp; scale</b><span>Median imputation, StandardScaler, One-Hot governorate, all fitted inside each fold → no leakage</span></li>
-    <li><b>Model</b><span>Random Forest (400 trees, balanced classes) compared with Logistic Regression and KNN</span></li>
-    <li><b>Validate</b><span>5-fold Stratified CV + 80/20 hold-out: Accuracy 98.8 %, F1 0.991</span></li>
-    <li><b>Submit &amp; deploy</b><span><code>submission_track1.csv</code> + this website running the exported model</span></li>
+    <li><b>Clean</b><span>24 governorate spellings in English and Arabic became 5. Removed 12 duplicates. Impossible values (210 °C, 250 % humidity, 620 km/h) became missing.</span></li>
+    <li><b>Explore</b><span>Histograms for every column and a correlation heatmap.</span></li>
+    <li><b>Encode and scale</b><span>Median imputation, StandardScaler and one-hot governorate, all fitted inside each fold.</span></li>
+    <li><b>Model</b><span>Random Forest with 400 trees and balanced classes, compared with Logistic Regression and KNN.</span></li>
+    <li><b>Validate</b><span>5-fold stratified CV plus an 80/20 hold-out: accuracy 98.8 %, F1 0.991.</span></li>
+    <li><b>Submit and deploy</b><span><code>submission_track1.csv</code>, plus this site running the exported model.</span></li>
   </ol>
   <div class="downloads">
-    <a class="btn" href="dust_storm_prediction.ipynb">📓 Notebook</a>
-    <a class="btn" href="submission_track1.csv" download>📄 submission_track1.csv</a>
-    <a class="btn" href="README.md">📘 README</a>
+    <a class="btn" href="dust_storm_prediction.ipynb">Open the notebook</a>
+    <a class="btn ghost" href="submission_track1.csv" download>Download submission_track1.csv</a>
+    <a class="btn ghost" href="TESTING.md">Read the test report</a>
   </div>
 </section>
 </main>
 
-<footer>Built for the Data &amp; AI Hackathon, Track 1 (Environment &amp; Sustainability · SDG 3, 11, 13, 15) · College of AI, University of Baghdad</footer>
+<footer>Built for the Data &amp; AI Hackathon (Track 1, Environment and Sustainability), College of AI, University of Baghdad.</footer>
 
 <script src="assets/model.js"></script>
 <script src="assets/engine.js"></script>
 <script src="assets/app.js"></script>
+<script type="module" src="assets/scene.js"></script>
 </body>
 </html>

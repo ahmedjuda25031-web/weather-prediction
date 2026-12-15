@@ -29,5 +29,5 @@ For the labelled records we also report the **out-of-fold probability**. That is
 ## Findings
 
 - **The website and the notebook agree.** Given the exact record values, the browser engine returns the same probability as scikit-learn to 4 decimals in all 5 cases. Across all 100 test rows the largest difference is 1.35 × 10⁻⁹, with 0 class mismatches.
-- **Slider rounding.** The sliders snap to their step: 0.5 for temperature, humidity, wind and pressure; 0.01 for NDVI; 5 for PM10. For example, 26.6 °C becomes 26.5 °C and PM10 1094.5 becomes 1095. This moved the probability by **at most 0.54 percentage points** (record 1: 86.96 % → 86.42 %) and never changed the predicted class.
+- **Slider rounding (found and fixed).** In this test the sliders snapped to coarse steps: 0.5 for temperature, humidity, wind and pressure; 0.01 for NDVI; 5 for PM10. That moved the probability by at most 0.54 percentage points (record 1: 86.96 % → 86.42 %) and never changed the class. **Fix:** the sliders now use the data's own precision (0.1, and 0.001 for NDVI), so every record in the CSV files can be entered exactly.
 - **Limitation.** The sliders cannot enter a *missing* value, or values outside their range such as wind above 80 km/h. The notebook pipeline handles both: missing values get median imputation, and impossible values are treated as missing.
